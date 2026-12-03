@@ -1,1 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GODDYTEX AI</title>
 
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#071b14;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#0c261c;
+ padding:22px;
+ border-bottom:1px solid #24503b;
+}
+header h2{color:#42d392;margin:0}
+header p{color:#a2b8ac;font-size:13px}
+main{
+ max-width:850px;
+ margin:50px auto;
+ padding:20px;
+}
+.welcome{text-align:center;margin-bottom:35px}
+.welcome h1{font-size:30px}
+.welcome span{color:#42d392}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:15px;
+}
+.card{
+ background:#102d21;
+ padding:20px;
+ border:1px solid #24503b;
+ border-radius:12px;
+}
+.card h3{color:#42d392}
+.chat{
+ margin-top:30px;
+ min-height:150px;
+}
+.message{
+ padding:14px;
+ margin:10px 0;
+ border-radius:10px;
+ background:#17432f;
+ overflow-wrap:anywhere;
+}
+.ai{background:#102d21}
+.input{
+ display:flex;
+ gap:10px;
+ margin-top:20px;
+}
+textarea{
+ flex:1;
+ min-width:0;
+ padding:15px;
+ border-radius:10px;
+ background:#102d21;
+ color:white;
+ border:1px solid #32634b;
+ font-size:16px;
+}
+button{
+ background:#24a86d;
+ color:white;
+ border:0;
+ padding:15px;
+ border-radius:10px;
+ cursor:pointer;
+}
+footer{
+ text-align:center;
+ color:#789687;
+ padding:30px;
+ font-size:12px;
+}
+@media(max-width:500px){
+ .cards{grid-template-columns:1fr}
+ main{margin:20px auto}
+ .welcome h1{font-size:24px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>GODDYTEX AI</h2>
+<p>Intelligent Hybrid AI Automation Platform</p>
+</header>
+
+<main>
+
+<div class="welcome">
+<h1>Welcome to <span>GODDYTEX AI</span></h1>
+<p>Your intelligent partner for productivity, research and automation.</p>
+</div>
+
+<div class="cards">
+<div class="card">
+<h3>Research AI</h3>
+<p>Research information and generate reports.</p>
+</div>
+
+<div class="card">
+<h3>Data AI</h3>
+<p>Analyse data and generate insights.</p>
+</div>
+
+<div class="card">
+<h3>Business AI</h3>
+<p>Develop business strategies and solutions.</p>
+</div>
+
+<div class="card">
+<h3>Career AI</h3>
+<p>Prepare CVs and explore career opportunities.</p>
+</div>
+
+<div class="card">
+<h3>Marketing AI</h3>
+<p>Develop digital marketing campaigns.</p>
+</div>
+
+<div class="card">
+<h3>Agriculture AI</h3>
+<p>Get agricultural insights and farm management support.</p>
+</div>
+</div>
+
+<div class="chat" id="chat"></div>
+
+<div class="input">
+<textarea id="prompt" placeholder="What would you like GODDYTEX AI to do?"></textarea>
+<button onclick="send()">Send</button>
+</div>
+
+</main>
+
+<footer>
+GODDYTEX AI © 2026 | Intelligent Automation
+</footer>
+
+<script>
+function send(){
+ const input=document.getElementById("prompt");
+ const chat=document.getElementById("chat");
+ const value=input.value.trim();
+
+ if(!value)return;
+
+ const user=document.createElement("div");
+ user.className="message";
+ user.textContent="You: "+value;
+ chat.appendChild(user);
+
+ const ai=document.createElement("div");
+ ai.className="message ai";
+ ai.textContent="Your instruction has been received. The AI engine is awaiting backend integration.";
+ chat.appendChild(ai);
+
+ input.value="";
+}
+</script>
+
+</body>
+  </html>
